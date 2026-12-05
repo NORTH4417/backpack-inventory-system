@@ -11,6 +11,7 @@
  */
 
 #include "backpack.h"
+#include "backpack.c"
 #include <stdio.h>
 #include <stdlib.h>
 #include <time.h>
@@ -27,26 +28,74 @@
  *
  * @return 0 on normal exit.
  */
-int main(void) {
+
+
+ int main(void) {
+    //setting up our variables and prompting the user for their array size 
+    int nums;
+    char **strings; 
+    int userIntInput;
+    printf("Enter a number of different items you would like to put in your bag: ");
+    scanf("%d", &nums);
+
+    //https://www.youtube.com/watch?v=4_2BEgOFd0E
+    //used this video as a blueprint for this and to figure out dynamically allocated arrays of strings
+    strings = malloc(nums * sizeof(char *));
+    char buffer[BUFFER_SIZE];
+    int length = 0; 
+
+    while(getchar() != '\n');
+
+    printf("\n");
+    for(int i = 0; i < nums; i++){
+        printf("Enter item %d: ", i+1);
+        fgets(buffer, BUFFER_SIZE, stdin);
+        length = strlen(buffer);
+        buffer[length - 1] = '\0';
+        strings[i] = malloc(length * sizeof(char));
+        strcpy(strings[i], buffer);
+
+    }
+    
+    int *arrOfNum = malloc(nums * sizeof(int));
+    for(int i = 0; i < nums; i++){
+        printf("Enter the number of items you want for each item");
+        scanf("%d", &userIntInput);
+        arrOfNum[i] = userIntInput; 
+    }
+    
+    printf("\nResulting strings array:\n\n");
+    for(int i = 0; i < nums; i++){
+        printf("There are %d %ss\n", arrOfNum[i], strings[i]);
+    }
+    
+    /*
     srand(time(NULL));
     char userChoice;
     int loopConditional = 1; // initialize conditional variable
     char userInputEmptyingBackpack;
     char randomBackpack;
+    //
+
     printf("Hello! You can see your empty backpack below.\n");
+
+
     printf(
         "Follow the instructions to add or remove items and get ready for the "
         "day!\n\n"
     );
-
+    
     viewInventory(); // shows user empty backpack before getting started
     printf("\n");
+    
+
 
     printf(
         "Are you in a rush this morning?(throw random items in backpack and "
         "leave)[y/n]\n"
     );
     scanf(" %c", &userChoice);
+
 
     if (userChoice == 'y') {
         randomBackpackForTheDay();
@@ -80,7 +129,6 @@ int main(void) {
                 }
             }
         }
-    }
-
+    }*/
     return 0;
 }
