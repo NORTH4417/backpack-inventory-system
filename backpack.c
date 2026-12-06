@@ -9,9 +9,6 @@
 #include <stdlib.h>
 #include <string.h>
 
-
-#define BUFFER_SIZE 4096
-
 /**
  * @brief The items in the backpack
  *

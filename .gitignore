@@ -7,3 +7,4 @@ backpack.dSYM/
 main
 a.out
 backpack
+*.gch
