@@ -1,5 +1,5 @@
 # backpack-inventory-system
-Programming in C project 1
+Programming in C project
 
 Basically this project will be a pseudo backpack that a student can use to store their school supplies.
 The program will prompt the user if they want to add or remove items from their backpack.

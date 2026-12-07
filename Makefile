@@ -3,7 +3,7 @@
 CC ?= cc
 CFLAGS ?= -std=c99 -Wall -Wextra -pedantic -g
 
-backpack: main.c backpack.c backpack.h structs.h
+backpack: main.c backpack.c backpack.h
 	$(CC) $(CFLAGS) -o backpack main.c backpack.c
 
 clean:
